@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: revue-exercice-juste
+context:
+  scaffold_script: scaffold.sh

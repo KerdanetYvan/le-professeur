@@ -2,12 +2,15 @@
   "name": "professeur",
   "displayName": "Professeur",
   "version": "0.1.0",
-  "description": "Un mentor qui t'explique les concepts au moment où ton projet les rencontre, et garde la trace de ce que tu as compris.",
+  "description": "Un mentor qui t'explique les concepts au moment où ton projet les rencontre, te laisse faire toi-même et garde la trace de ce que tu as compris.",
   "author": {
-    "name": "kerdanety"
+    "name": "kerdanety",
+    "url": "https://github.com/KerdanetYvan"
   },
+  "homepage": "https://github.com/KerdanetYvan/le-professeur#readme",
+  "repository": "https://github.com/KerdanetYvan/le-professeur",
   "license": "MIT",
-  "keywords": ["apprentissage", "mentor", "pédagogie", "français"],
+  "keywords": ["apprentissage", "mentor", "pédagogie", "français", "learning", "teaching"],
   "userConfig": {
     "versionner_progression": {
       "type": "boolean",

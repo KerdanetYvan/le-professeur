@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  valider:
+    name: Valider le plugin et le marketplace
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer Claude Code
+        run: |
+          curl -fsSL https://claude.ai/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: claude plugin validate --strict
+        run: |
+          claude --version
+          claude plugin validate --strict .
+
+  hook:
+    name: Tester le hook SessionStart
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ShellCheck
+        run: shellcheck hooks/*.sh tests/*.sh
+
+      - name: Tests du hook
+        run: bash tests/charger-etat.test.sh

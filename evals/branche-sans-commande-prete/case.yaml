@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: branche-sans-commande-prete
+context:
+  scaffold_script: scaffold.sh

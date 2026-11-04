@@ -1,16 +1,17 @@
 {
-  "name": "professeur-local",
+  "name": "kerdanety",
+  "description": "Plugins Claude Code de kerdanety.",
   "owner": {
-    "name": "kerdanety"
-  },
-  "metadata": {
-    "description": "Marketplace personnelle du plugin Professeur."
+    "name": "kerdanety",
+    "url": "https://github.com/KerdanetYvan"
   },
   "plugins": [
     {
       "name": "professeur",
       "source": "./",
-      "description": "Mentor « projet d'abord » pour apprendre en avançant sur un vrai projet."
+      "description": "Mentor « projet d'abord » : apprendre en avançant sur un vrai projet, en faisant soi-même.",
+      "category": "learning",
+      "tags": ["apprentissage", "mentor", "pédagogie", "français"]
     }
   ]
 }

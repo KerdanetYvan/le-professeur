@@ -1,0 +1,31 @@
+# Changelog
+
+Toutes les évolutions notables du plugin sont consignées ici.
+
+Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/). Tant que la version commence par `0.`, le comportement peut encore changer d'une version mineure à l'autre.
+
+**Pour chaque release** : incrémenter `version` dans `.claude-plugin/plugin.json`, sinon les utilisateurs ne reçoivent pas la mise à jour.
+
+## [Non publié]
+
+## [0.1.0] - 2026-11-04
+
+Première version publique.
+
+### Ajouté
+
+- Routeur `/professeur` : lit l'état de l'apprenant, choisit la posture d'après le contexte (erreur récente, exercice terminé, sinon découverte).
+- Règle « c'est l'utilisateur qui fait » : guidage progressif (but, question, indice, exemple analogue, forme générale, solution), rien d'exécuté à sa place sauf demande explicite.
+- Modes :
+  - **Cadrer** : calibration du profil au premier lancement, temps de recul avant un nouveau bout de projet.
+  - **Découverte** : une notion à la fois, en partant d'une question.
+  - **Debug expliqué** : lire l'erreur ensemble, trouver la cause, laisser corriger.
+  - **Revue pédagogique** : revue d'exercice automatique après chaque mise en pratique, revue d'étape proposée avant le commit en autonomie, ou à la demande.
+  - **Cheatsheet** : fiches récap réutilisables dans `~/.claude/professeur/cheatsheets/`, avec les points clés pas encore vus signalés.
+- Suivi de progression par notion dans `.professeur/` (statuts Déclaré, Vu, Confirmé, Infirmé) et index des projets dans `~/.claude/professeur/`.
+- Hook `SessionStart` qui charge le profil et un résumé de la progression sans activer le mentor.
+- Option « Versionner la progression » pour ignorer `.professeur/` dans les repos partagés.
+- Tests du hook, suite d'évals `claude plugin eval`, CI de validation.
+
+[Non publié]: https://github.com/KerdanetYvan/le-professeur/compare/professeur--v0.1.0...HEAD
+[0.1.0]: https://github.com/KerdanetYvan/le-professeur/releases/tag/professeur--v0.1.0

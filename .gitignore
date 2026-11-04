@@ -1,0 +1,8 @@
+# Résultats des évals (claude plugin eval)
+evals/results/
+
+# Fichiers système et éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

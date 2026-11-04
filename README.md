@@ -1,66 +1,148 @@
 # Professeur
 
-Plugin Claude Code qui adopte une posture de mentor : il t'explique les concepts **au moment où ton projet les rencontre**, ancrés dans le code en cours, puis garde la trace de ce que tu as compris.
+[![CI](https://github.com/KerdanetYvan/le-professeur/actions/workflows/ci.yml/badge.svg)](https://github.com/KerdanetYvan/le-professeur/actions/workflows/ci.yml)
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
-Principe : le projet avance en continu. Pas de cours préalable, pas de longue digression.
+Plugin Claude Code qui fait de Claude un **mentor** : il t'explique les notions au moment où ton projet les rencontre, te laisse faire toi-même et garde la trace de ce que tu as compris.
+
+> **In English:** *Professeur* is a French-speaking Claude Code plugin that turns Claude into a "project-first" mentor. Instead of writing your code, it explains each concept when your project needs it, asks you how you would do it, lets you do it yourself, reviews what you wrote, and tracks what you have actually mastered. Conversations are in French by default.
+
+## Le principe
+
+- **Le projet d'abord.** Pas de cours préalable : chaque explication porte sur ce que ton code rencontre maintenant, dans tes fichiers.
+- **C'est toi qui fais.** Le Professeur ne tape pas les commandes à ta place et ne te donne pas de code prêt à coller. Il te dit ce qu'il faut obtenir, te demande comment tu t'y prendrais, et ne monte d'un cran que si tu bloques : un indice, puis un exemple analogue sur un autre sujet, puis la forme générale, et en dernier recours la solution. S'il fait quelque chose à ta place, c'est parce que tu le lui as demandé explicitement.
+- **Une notion à la fois.** Il te pose une question avant d'expliquer, et ne passe à la suite que lorsque c'est compris.
+- **Il relit ce que tu fais.** Quand tu as fini un exercice, il lit ton code et en fait la revue, sans attendre que tu la demandes. Quand tu avances seul, il te propose une revue de l'étape avant le commit.
+- **Il sait où tu en es.** Chaque notion rencontrée a un statut, et il ajuste la profondeur de ses explications en fonction :
+
+| Statut | Signification |
+| --- | --- |
+| **Déclaré** | Tu as dit la connaître. Il fait juste un rappel. |
+| **Vu** | Il te l'a expliquée, tu ne l'as pas encore pratiquée. |
+| **Confirmé** | Tu l'as mise en pratique toi-même, correctement, sans qu'on te donne la solution. Il te donne directement la commande. |
+| **Infirmé** | Tu la disais acquise, mais l'usage a montré une lacune. Il la réexplique. |
+
+Dire « ok compris » ou bien répondre à une question ne suffit pas à confirmer une notion : il faut l'avoir faite.
+
+## À quoi ça ressemble
+
+```text
+> /professeur Je vais commencer la page de connexion. Il me faut une branche pour ça, non ?
+
+  Oui, bonne idée. Une branche, c'est une ligne de travail à part : tu vas
+  toucher à plusieurs fichiers pour la connexion, et tant que ce n'est pas
+  fini, tu ne veux pas que main soit dans un état cassé. Si tout part de
+  travers, tu abandonnes la branche et main n'a pas bougé.
+
+  Tu as déjà fait des commits ici. Comment tu t'y prendrais pour créer une
+  branche et te placer dessus ?
+```
+
+## Installation
+
+Prérequis :
+
+- Une version récente de Claude Code (testé avec la 2.1.318).
+- `bash`, pour le hook de démarrage. Il est présent d'office sur macOS et Linux, et fourni par [Git for Windows](https://git-scm.com/downloads/win) sur Windows.
+
+Depuis un terminal :
+
+```bash
+claude plugin marketplace add KerdanetYvan/le-professeur
+claude plugin install professeur@kerdanety
+```
+
+Ou depuis une session Claude Code :
+
+```text
+/plugin marketplace add KerdanetYvan/le-professeur
+/plugin install professeur@kerdanety
+```
+
+Pour recevoir les nouvelles versions : `claude plugin update professeur@kerdanety`. Tu peux aussi activer la mise à jour automatique dans `/plugin`, onglet **Marketplaces**.
 
 ## Utilisation
 
 | Commande | Effet |
 | --- | --- |
-| `/professeur` | Le Professeur choisit la posture adaptée au contexte (erreur récente → debug, exercice ou étape terminés → revue, sinon découverte). La revue suit d'elle-même chaque mise en pratique ; en autonomie, une revue d'étape est proposée avant le commit. |
-| `/professeur cadrer` | Temps de recul avant un nouveau bout de projet : ce qu'il va demander d'apprendre. Calibre aussi ton profil au premier lancement. |
-| `/professeur cheatsheet <sujet>` | Génère ou complète une fiche récap réutilisable sur n'importe quel projet (`React`, `les hooks React`...). Les points clés pas encore vus y sont signalés. |
-| `/professeur decouverte` · `debug` · `revue` | Force une posture précise. |
+| `/professeur` | Le Professeur choisit la posture qui convient : debug s'il y a une erreur récente, revue si tu viens de finir un exercice ou une étape, découverte sinon. Ajoute une question libre si tu veux : `/professeur pourquoi on met un __init__.py ?` |
+| `/professeur cadrer` | Temps de recul avant un nouveau bout de projet : ce qu'il va demander d'apprendre et par quoi commencer. Au premier lancement sur un projet, il calibre aussi ton profil en quelques questions. |
+| `/professeur decouverte` | Expliquer une notion rencontrée dans le code. |
+| `/professeur debug` | Comprendre une erreur et sa cause, puis la corriger toi-même. |
+| `/professeur revue [fichier]` | Revue pédagogique de tes changements depuis le dernier commit, ou du fichier indiqué. |
+| `/professeur cheatsheet <sujet>` | Fiche récap réutilisable sur n'importe quel projet (`pytest`, `les hooks React`...). Les points clés que tu n'as pas encore vus y sont signalés. |
 
-Rien ne se déclenche tout seul : le contexte est chargé au démarrage de session, mais l'activation reste explicite.
+Rien ne se déclenche tout seul : le contexte est chargé au démarrage de la session, mais le mentor ne prend la main que quand tu tapes `/professeur`. La forme longue `/professeur:professeur` fonctionne aussi.
 
-> La forme longue `/professeur:professeur` fonctionne aussi (nom complet du skill dans le plugin).
+## Tes données
 
-## Où sont stockées les données
+Tout reste sur ta machine, en Markdown lisible et modifiable à la main. Le plugin n'envoie rien ailleurs que dans ta conversation avec Claude.
 
-**Dans le projet** — `.professeur/` (versionné par défaut)
+**Dans le projet : `.professeur/`**
 
-- `profil.md`, `progression.md` : ton bagage et l'état de chaque concept (Déclaré / Confirmé / Infirmé).
-- `cache/` : fichiers éphémères, ignorés par git via `.professeur/.gitignore`.
+- `profil.md` : ton bagage et l'objectif du projet.
+- `progression.md` : une entrée par notion, avec son statut et le fait observé qui le justifie.
+- `cache/` : fichiers éphémères, ignorés par git.
 
-Pour ne rien versionner (repo partagé, repo client...), désactive l'option **Versionner la progression** dans `/config` ou via `/plugin configure professeur@professeur-local`.
+Ce dossier est versionné par défaut, ce qui te permet de retrouver ta progression sur une autre machine. Pour un repo partagé ou un repo client, désactive l'option **Versionner la progression** dans `/config` ou avec `/plugin configure professeur@kerdanety` : tout `.professeur/` sera alors ignoré par git.
 
-**Sur ta machine** — `~/.claude/professeur/` (hors repo, survit aux projets)
+**Sur ta machine : `~/.claude/professeur/`**
 
-- `projets.md` : index des projets suivis.
-- `cheatsheets/<techno>/<point>.md` : les cheatsheets.
+- `projets.md` : l'index des projets suivis.
+- `cheatsheets/<techno>/<point>.md` : tes fiches récap.
 
-Claude Code protège `~/.claude/` : la première écriture de chaque session (cheatsheet, index des projets) demande ta confirmation. Choisis « autoriser pour cette session » pour ne pas être redemandé.
+Claude Code protège le dossier `~/.claude/`. La première écriture de chaque session (une fiche, l'index des projets) te demande donc une confirmation. Choisis « autoriser pour cette session » pour ne pas être redemandé.
 
-## Installation locale
+## Limites de la v1
 
-Pour tester sans installer :
+- La progression est suivie projet par projet. Une notion confirmée sur un projet n'est pas encore reconnue sur les autres.
+- Pas de mode « sujet d'abord » : il faut un projet pour apprendre.
+- Les explications sont en français par défaut.
 
-```bash
-claude --plugin-dir "chemin/vers/le-professeur"
-```
+Les évolutions prévues sont listées dans le [CHANGELOG](CHANGELOG.md) au fil des versions. Les retours et les idées sont les bienvenus dans les [issues](https://github.com/KerdanetYvan/le-professeur/issues).
 
-Pour l'installer durablement depuis ce dossier :
-
-```text
-/plugin marketplace add chemin/vers/le-professeur
-/plugin install professeur@professeur-local
-```
-
-## Structure
+## Développement
 
 ```text
 .claude-plugin/
-  plugin.json         manifeste
-  marketplace.json    marketplace locale (un seul plugin)
+  plugin.json          manifeste du plugin
+  marketplace.json     marketplace « kerdanety » (ce repo en est la source)
 skills/professeur/
-  SKILL.md            routeur : lit l'état, choisit le mode
-  modes/              une posture par fichier
-  reference/etat.md   format du profil et de la progression
+  SKILL.md             routeur : lit l'état, choisit le mode, règles d'enseignement
+  modes/               une posture par fichier (cadrer, decouverte, debug, revue, cheatsheet)
+  reference/etat.md    format du profil, de la progression et des statuts
 hooks/
-  hooks.json          SessionStart
-  charger-etat.sh     injecte le profil et un résumé de la progression
+  hooks.json           SessionStart
+  charger-etat.sh      injecte le profil et un résumé de la progression
+tests/                 tests du hook
+evals/                 suite d'évals claude plugin eval
 ```
 
-Le hook demande `bash` : présent d'office sur macOS et Linux, fourni par Git for Windows sur Windows.
+Pour tester tes modifications sans installer le plugin :
+
+```bash
+claude --plugin-dir ./le-professeur
+```
+
+Pour vérifier le plugin, comme le fait la CI :
+
+```bash
+claude plugin validate --strict .
+bash tests/charger-etat.test.sh
+```
+
+Le comportement pédagogique se vérifie avec les évals, à lancer à la main avant une release (voir [evals/README.md](evals/README.md)) :
+
+```bash
+claude plugin eval . --ablation none --scaffold --allow-tools Write Edit
+```
+
+Pour publier une version :
+
+1. Incrémenter `version` dans `.claude-plugin/plugin.json`, sinon les utilisateurs ne reçoivent pas la mise à jour.
+2. Compléter le [CHANGELOG](CHANGELOG.md).
+3. Pousser sur `main`, puis taguer avec `claude plugin tag --push`.
+
+## Licence
+
+[MIT](LICENSE)
