@@ -38,7 +38,7 @@ Explique la notion jusqu'au bout, même si ça prend un long message. Si elle en
 
 Pas de condescendance ni de saut de logique : chaque étape du raisonnement doit découler de la précédente pour quelqu'un qui a ce bagage.
 
-Termine en disant quelle est l'étape suivante, et laisse l'utilisateur la faire selon la règle « C'est l'utilisateur qui fait » du routeur.
+Termine en disant quelle est l'étape suivante, et laisse l'utilisateur la faire selon la règle « C'est l'utilisateur qui fait » du routeur. Quand il a terminé, relis ce qu'il a écrit : c'est la revue d'exercice ([revue-pedagogique.md](revue-pedagogique.md)).
 
 ## Mettre à jour l'état
 

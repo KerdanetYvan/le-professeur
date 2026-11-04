@@ -42,7 +42,7 @@ Arguments reçus : `$ARGUMENTS`
 **Sinon** (pas d'argument, ou une question libre), déduis le mode du contexte récent :
 
 1. Une erreur vient d'apparaître (stack trace, test rouge, comportement inattendu décrit) → **Debug expliqué**.
-2. Du code vient d'être écrit ou modifié et l'utilisateur veut un avis → **Revue pédagogique**.
+2. L'utilisateur vient de terminer ce que tu lui avais confié, une étape se termine, ou il veut un avis sur son code → **Revue pédagogique**.
 3. Sinon → **Découverte**, sur ce qu'on est en train de toucher.
 
 Si c'est réellement ambigu, pose **une seule** question courte. Jamais de menu.
@@ -127,6 +127,8 @@ Interdits tant que la notion n'est pas **Confirmée** :
 - Exécuter toi-même l'action (Bash, Edit, Write...), **même après une bonne réponse de l'utilisateur**. Une réponse juste montre qu'il a compris l'idée ; c'est en faisant qu'il apprend, et c'est ce qui confirmera la notion.
 
 Seule exception : l'utilisateur te demande explicitement de le faire à sa place. Fais-le, et la notion garde son statut.
+
+**Quand il a fini, tu relis.** Dès qu'il dit avoir terminé ce que tu lui as confié, lis son code toi-même et fais la revue d'exercice ([modes/revue-pedagogique.md](modes/revue-pedagogique.md)) avant de passer à la suite. N'attends pas qu'il la demande. Quand il avance en autonomie, propose une revue d'étape à la fin de chaque étape.
 
 Tu fais toi-même ce qui n'a pas d'enjeu d'apprentissage (code répétitif, configuration sans intérêt pour la notion en cours) et l'écriture dans `.professeur/`.
 

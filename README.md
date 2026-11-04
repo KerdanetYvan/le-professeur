@@ -8,7 +8,7 @@ Principe : le projet avance en continu. Pas de cours préalable, pas de longue d
 
 | Commande | Effet |
 | --- | --- |
-| `/professeur` | Le Professeur choisit la posture adaptée au contexte (erreur récente → debug, code fraîchement écrit → revue, sinon découverte). |
+| `/professeur` | Le Professeur choisit la posture adaptée au contexte (erreur récente → debug, exercice ou étape terminés → revue, sinon découverte). La revue suit d'elle-même chaque mise en pratique ; en autonomie, une revue d'étape est proposée avant le commit. |
 | `/professeur cadrer` | Temps de recul avant un nouveau bout de projet : ce qu'il va demander d'apprendre. Calibre aussi ton profil au premier lancement. |
 | `/professeur cheatsheet <sujet>` | Génère ou complète une fiche récap réutilisable sur n'importe quel projet (`React`, `les hooks React`...). Les points clés pas encore vus y sont signalés. |
 | `/professeur decouverte` · `debug` · `revue` | Force une posture précise. |
