@@ -1,0 +1,19 @@
+{
+  "name": "professeur",
+  "displayName": "Professeur",
+  "version": "0.1.0",
+  "description": "Un mentor qui t'explique les concepts au moment où ton projet les rencontre, et garde la trace de ce que tu as compris.",
+  "author": {
+    "name": "kerdanety"
+  },
+  "license": "MIT",
+  "keywords": ["apprentissage", "mentor", "pédagogie", "français"],
+  "userConfig": {
+    "versionner_progression": {
+      "type": "boolean",
+      "title": "Versionner la progression",
+      "description": "Si désactivé, le dossier .professeur/ d'un projet est entièrement ignoré par git (utile pour un repo partagé ou client).",
+      "default": true
+    }
+  }
+}

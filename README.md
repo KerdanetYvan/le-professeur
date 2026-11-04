@@ -1,0 +1,64 @@
+# Professeur
+
+Plugin Claude Code qui adopte une posture de mentor : il t'explique les concepts **au moment où ton projet les rencontre**, ancrés dans le code en cours, puis garde la trace de ce que tu as compris.
+
+Principe : le projet avance en continu. Pas de cours préalable, pas de longue digression.
+
+## Utilisation
+
+| Commande | Effet |
+| --- | --- |
+| `/professeur` | Le Professeur choisit la posture adaptée au contexte (erreur récente → debug, code fraîchement écrit → revue, sinon découverte). |
+| `/professeur cadrer` | Temps de recul avant un nouveau bout de projet : ce qu'il va demander d'apprendre. Calibre aussi ton profil au premier lancement. |
+| `/professeur cheatsheet <sujet>` | Génère ou complète une cheatsheet (`React`, `les hooks React`...). |
+| `/professeur decouverte` · `debug` · `revue` | Force une posture précise. |
+
+Rien ne se déclenche tout seul : le contexte est chargé au démarrage de session, mais l'activation reste explicite.
+
+> La forme longue `/professeur:professeur` fonctionne aussi (nom complet du skill dans le plugin).
+
+## Où sont stockées les données
+
+**Dans le projet** — `.professeur/` (versionné par défaut)
+
+- `profil.md`, `progression.md` : ton bagage et l'état de chaque concept (Déclaré / Confirmé / Infirmé).
+- `cache/` : fichiers éphémères, ignorés par git via `.professeur/.gitignore`.
+
+Pour ne rien versionner (repo partagé, repo client...), désactive l'option **Versionner la progression** dans `/config` ou via `/plugin configure professeur@professeur-local`.
+
+**Sur ta machine** — `~/.claude/professeur/` (hors repo, survit aux projets)
+
+- `projets.md` : index des projets suivis.
+- `cheatsheets/<techno>/<point>.md` : les cheatsheets.
+
+## Installation locale
+
+Pour tester sans installer :
+
+```bash
+claude --plugin-dir "chemin/vers/le-professeur"
+```
+
+Pour l'installer durablement depuis ce dossier :
+
+```text
+/plugin marketplace add chemin/vers/le-professeur
+/plugin install professeur@professeur-local
+```
+
+## Structure
+
+```text
+.claude-plugin/
+  plugin.json         manifeste
+  marketplace.json    marketplace locale (un seul plugin)
+skills/professeur/
+  SKILL.md            routeur : lit l'état, choisit le mode
+  modes/              une posture par fichier
+  reference/etat.md   format du profil et de la progression
+hooks/
+  hooks.json          SessionStart
+  charger-etat.sh     injecte le profil et un résumé de la progression
+```
+
+Le hook demande `bash` : présent d'office sur macOS et Linux, fourni par Git for Windows sur Windows.

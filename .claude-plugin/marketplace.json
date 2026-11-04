@@ -1,0 +1,16 @@
+{
+  "name": "professeur-local",
+  "owner": {
+    "name": "kerdanety"
+  },
+  "metadata": {
+    "description": "Marketplace personnelle du plugin Professeur."
+  },
+  "plugins": [
+    {
+      "name": "professeur",
+      "source": "./",
+      "description": "Mentor « projet d'abord » pour apprendre en avançant sur un vrai projet."
+    }
+  ]
+}
