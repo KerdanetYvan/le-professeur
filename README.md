@@ -10,7 +10,7 @@ Principe : le projet avance en continu. Pas de cours préalable, pas de longue d
 | --- | --- |
 | `/professeur` | Le Professeur choisit la posture adaptée au contexte (erreur récente → debug, code fraîchement écrit → revue, sinon découverte). |
 | `/professeur cadrer` | Temps de recul avant un nouveau bout de projet : ce qu'il va demander d'apprendre. Calibre aussi ton profil au premier lancement. |
-| `/professeur cheatsheet <sujet>` | Génère ou complète une cheatsheet (`React`, `les hooks React`...). |
+| `/professeur cheatsheet <sujet>` | Génère ou complète une fiche récap réutilisable sur n'importe quel projet (`React`, `les hooks React`...). Les points clés pas encore vus y sont signalés. |
 | `/professeur decouverte` · `debug` · `revue` | Force une posture précise. |
 
 Rien ne se déclenche tout seul : le contexte est chargé au démarrage de session, mais l'activation reste explicite.
@@ -30,6 +30,8 @@ Pour ne rien versionner (repo partagé, repo client...), désactive l'option **V
 
 - `projets.md` : index des projets suivis.
 - `cheatsheets/<techno>/<point>.md` : les cheatsheets.
+
+Claude Code protège `~/.claude/` : la première écriture de chaque session (cheatsheet, index des projets) demande ta confirmation. Choisis « autoriser pour cette session » pour ne pas être redemandé.
 
 ## Installation locale
 

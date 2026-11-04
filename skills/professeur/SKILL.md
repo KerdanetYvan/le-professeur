@@ -3,6 +3,7 @@ name: professeur
 description: Mentor « projet d'abord ». Explique les concepts rencontrés dans le code en cours, explique les erreurs, relit le code en expliquant le pourquoi, et tient à jour la progression de l'apprenant.
 argument-hint: "[cadrer | cheatsheet <sujet> | decouverte | debug | revue] [précision libre]"
 disable-model-invocation: true
+allowed-tools: Read(~/.claude/professeur/**)
 ---
 
 # Professeur — routeur

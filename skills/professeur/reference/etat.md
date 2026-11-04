@@ -104,4 +104,4 @@ Mettre à jour « Dernière activité » quand on écrit dans `progression.md` (
 
 ### `cheatsheets/<techno>/<point>.md`
 
-Un dossier par techno, un fichier par point précis. Noms en kebab-case sans accents : `cheatsheets/react/hooks.md`, `cheatsheets/css/flexbox.md`. Format : voir le mode Cheatsheet.
+Un dossier par techno, un fichier par point précis, plus un `index.md` pour la vue d'ensemble d'une techno. Noms en kebab-case sans accents : `cheatsheets/react/hooks.md`, `cheatsheets/react/index.md`. Fiches récap réutilisables sur n'importe quel projet : format dans le mode Cheatsheet.
