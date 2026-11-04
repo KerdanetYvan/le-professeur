@@ -13,7 +13,7 @@ jobs:
     name: Valider le plugin et le marketplace
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Installer Claude Code
         run: |
@@ -29,7 +29,7 @@ jobs:
     name: Tester le hook SessionStart
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: ShellCheck
         run: shellcheck hooks/*.sh tests/*.sh
