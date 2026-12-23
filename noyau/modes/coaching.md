@@ -53,6 +53,8 @@ Dresse la liste des **notions et technos attendues** : celles de l'offre en prem
 
 Les technos **demandées** passent avant les « un plus ». Si une techno demandée n'a jamais été vue, dis-le franchement : le temps qui reste décide de ce qu'on peut en faire d'ici l'entretien.
 
+**ESN, cabinet de conseil, prestataire** : quand l'employeur place ses salariés en mission chez des clients, la stack de l'offre est la stack « habituelle », pas forcément celle de la mission. Ne la présente jamais comme ce que l'utilisateur utilisera. Dis-le-lui en une phrase, et ajoute à la préparation de quoi montrer qu'il apprend vite une techno qui n'est pas dans l'offre : savoir expliquer comment il aborde une techno nouvelle, avec un exemple tiré de ce qu'il a déjà fait.
+
 ### 4. Le plan de préparation
 
 Présente un plan court, **ordonné**, que l'utilisateur peut modifier :
