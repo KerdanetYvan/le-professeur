@@ -1,6 +1,6 @@
 # Ouvrir le plugin à d'autres IA
 
-Statut : brouillon.
+Statut : **direction choisie** (2026-12-23). Issue #5.
 
 ## Constat
 
@@ -20,13 +20,21 @@ Le cœur du Professeur est de la pédagogie écrite en Markdown (`skills/profess
 2. **Fichier d'instructions générique.** Livrer en plus un `AGENTS.md` (convention reprise par plusieurs outils) généré depuis le noyau. Simple, mais sans hook ni commandes.
 3. **Ne rien changer au cœur**, et documenter comment charger les fichiers dans une autre IA. Le moins coûteux, le moins fiable.
 
-## Questions ouvertes
+## Décisions
 
-- Quelles IA cible-t-on en premier ? Critère proposé : celles qui lisent un dossier de skills ou un `AGENTS.md` sans développement spécifique.
-- Comment charge-t-on l'état au démarrage là où il n'y a pas de hook ?
-- Comment teste-t-on le comportement pédagogique hors de `claude plugin eval` ? Les graders des évals sont déjà des fichiers Markdown : voir s'ils se réutilisent.
-- Comment éviter que les adaptateurs divergent du noyau (génération depuis le noyau, plutôt que copie) ?
+1. **Direction : noyau commun + adaptateurs.** Le noyau pédagogique (les modes, le format de l'état) est écrit sans rien de propre à Claude Code. Chaque IA a un adaptateur : point d'entrée, chargement de l'état, configuration. On écarte « AGENTS.md seul » (pas de commandes ni de hook, le choix du mode serait approximatif) et « documentation seule » (trop fragile).
+2. **Première cible : une IA qui lit déjà `AGENTS.md`.** C'est le moins de développement spécifique et ça couvre plusieurs outils d'un coup. Quels outils le lisent vraiment est à **vérifier dans leur documentation** avant de les nommer dans le README : ne pas se fier à la mémoire.
+
+## Questions encore ouvertes
+
+Elles se tranchent dans l'implémentation, le choix par défaut étant documenté dans la PR :
+
+- **Charger l'état sans hook.** Piste : l'adaptateur donne comme première consigne de lire `.professeur/` au démarrage.
+- **Découper le noyau.** Aujourd'hui `skills/professeur/` mêle règles pédagogiques et détails de Claude Code (frontmatter, `${user_config.*}`, `allowed-tools`). Piste : séparer ce qui est commun, et que l'adaptateur Claude Code reste fin.
+- **Éviter la divergence.** Les adaptateurs sont générés depuis le noyau (un script), pas copiés à la main, et la CI vérifie que le généré est à jour.
+- **Tester hors de `claude plugin eval`.** Les graders sont déjà des fichiers Markdown : voir s'ils se réutilisent tels quels.
+- **Les commandes.** `/professeur <mode>` est propre à Claude Code. Ailleurs, le mode se choisit en langage naturel (« révision de mon TP ») : il faut le décrire dans le noyau.
 
 ## Prochaine étape
 
-Trancher la direction (1, 2 ou 3) et le périmètre de la première IA cible, dans l'issue de cadrage. Aucun code avant.
+Implémenter dans cet ordre : (1) séparer le noyau de ce qui est propre à Claude Code, sans changer le comportement (les évals existantes font foi) ; (2) générer le premier adaptateur ; (3) documenter les outils compatibles, après vérification.
