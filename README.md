@@ -70,6 +70,7 @@ Pour recevoir les nouvelles versions : `claude plugin update professeur@kerdanet
 | `/professeur decouverte` | Expliquer une notion rencontrée dans le code. |
 | `/professeur debug` | Comprendre une erreur et sa cause, puis la corriger toi-même. |
 | `/professeur revue [fichier]` | Revue pédagogique de tes changements depuis le dernier commit, ou du fichier indiqué. |
+| `/professeur rappel [techno ou notion]` | Remise à niveau sur une techno oubliée ou qui a changé : tu retrouves ce que tu retiens, il t'indique ce qui est resté vrai et ce qui a bougé depuis, puis tu pratiques. |
 | `/professeur revision [sujet ou fichier de barème]` | Prépare une évaluation avec un projet éclair. Si tu donnes le barème, le projet est calé dessus. Il commence par ce que tu maîtrises le moins, et te fait pratiquer avant d'expliquer. |
 | `/professeur cheatsheet <sujet>` | Fiche récap réutilisable sur n'importe quel projet (`pytest`, `les hooks React`...). Les points clés que tu n'as pas encore vus y sont signalés. |
 
@@ -110,7 +111,7 @@ Les évolutions prévues sont listées dans le [CHANGELOG](CHANGELOG.md) au fil 
   marketplace.json     marketplace « kerdanety » (ce repo en est la source)
 skills/professeur/
   SKILL.md             routeur : lit l'état, choisit le mode, règles d'enseignement
-  modes/               une posture par fichier (cadrer, decouverte, debug, revue, revisions, cheatsheet)
+  modes/               une posture par fichier (cadrer, decouverte, debug, revue, rappels, revisions, cheatsheet)
   reference/etat.md    format du profil, de la progression et des statuts
 hooks/
   hooks.json           SessionStart
