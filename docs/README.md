@@ -4,7 +4,7 @@ Les décisions de conception qui dépassent une issue vivent ici, versionnées a
 
 | Document | Sujet | Statut |
 | --- | --- | --- |
-| [intentions.md](intentions.md) | Les 4 intentions du Professeur : apprentissage, rappels, révisions, coaching | Brouillon |
-| [multi-ia.md](multi-ia.md) | Ouvrir le plugin à d'autres IA que Claude | Brouillon |
+| [intentions.md](intentions.md) | Les 4 intentions du Professeur : apprentissage, rappels, révisions, coaching | Coaching cadré, autres implémentés |
+| [multi-ia.md](multi-ia.md) | Ouvrir le plugin à d'autres IA que Claude | Direction choisie |
 
-Un document « Brouillon » liste les questions encore ouvertes : on les tranche dans l'issue liée, puis on met le document à jour.
+Chaque document liste les décisions prises et les questions encore ouvertes : on met le document à jour quand on tranche.

@@ -39,9 +39,27 @@ Aujourd'hui le plugin fait une seule chose : accompagner l'apprentissage pendant
 
 ### Coaching
 
-- Mélange de rappels et de révisions, avec un travail de recherche en amont : offre d'emploi, stack de l'entreprise, questions fréquentes pour ce poste.
-- La recherche passe par des outils web : demander une permission explicite, citer les sources, ne rien présenter comme certain sans source.
-- À trancher : format de restitution (plan de préparation, simulation d'entretien, ou les deux) et durée type.
+Statut : **cadré** (décisions du 2026-12-23). Issue #4, dépend de Rappels et Révisions.
+
+Mélange de rappels et de révisions, précédé d'une recherche sur le poste et l'entreprise. Le coaching arrive en général quand l'entretien est déjà fixé : l'utilisateur a presque toujours l'offre d'emploi sous la main.
+
+**Collecte** (ce que le Professeur demande, en peu de messages) :
+
+- ce que l'utilisateur retient de l'**offre** : intitulé du poste, technos demandées, technos « un plus » ;
+- le **site de l'entreprise** : première source, qui fait déjà office de recherche web ;
+- le **nom de l'entreprise et la ville** : un grand groupe est présent sur plusieurs sites, et les technos varient d'un site à l'autre ;
+- l'**activité en ligne** de l'entreprise (page LinkedIn par exemple) : projets annoncés, sujets dont elle parle.
+
+**Recherche web** : complète ce que l'utilisateur donne, jamais l'inverse. Permission explicite avant d'y aller, sources citées, rien présenté comme certain sans source. Si une source n'est pas accessible (un site qui bloque les lecteurs automatiques, un réseau social), le Professeur le dit et continue avec ce que l'utilisateur lui a donné.
+
+**Restitution** :
+
+1. **Un plan de préparation** priorisé : les notions de l'offre croisées avec `progression.md` (fragiles d'abord), avec rappels et révisions pour chacune.
+2. **De la pratique**, à la demande, dans cet ordre de préférence :
+   - des **exercices techniques** sur les technos du poste ;
+   - si nécessaire, un **mini-entretien de 5 à 10 questions** sur les termes et les notions. Ce n'est pas une simulation d'entretien question par question : il sert à vérifier le vocabulaire et les notions, pas à jouer la scène.
+
+Reste à trancher à l'implémentation (le choix par défaut sera documenté dans la PR) : où est stocké le plan (probablement `.professeur/coaching/<entreprise>.md`, comme `revisions/`), et si le plan se regénère quand l'utilisateur apporte une nouvelle information.
 
 ## Impact sur l'architecture
 
