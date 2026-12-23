@@ -10,8 +10,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et le p
 
 ### Ajouté
 
+- Mode **Rappels** (`/professeur rappel`) : remise à niveau sur une techno oubliée ou qui a changé. Repère ce qui est à rafraîchir d'après le statut, la date et la version notée, sépare ce qui est resté vrai de ce qui a changé, puis fait pratiquer. Nouveau champ optionnel `Version` dans `progression.md`, renseigné par tous les modes à chaque écriture d'une notion spécifique à une techno.
 - Mode **Apprendre** (`/professeur apprendre <sujet>`) : quand l'utilisateur n'a pas de projet, le Professeur propose trois projets type orientés portfolio, avec une quatrième option pour décrire sa propre idée, puis découpe le projet retenu en étapes (`.professeur/parcours.md`), puis on avance avec les modes habituels.
-- Mode **Rappels** (`/professeur rappel`) : remise à niveau sur une techno oubliée ou qui a changé. Repère ce qui est à rafraîchir d'après le statut, la date et la version notée, sépare ce qui est resté vrai de ce qui a changé, puis fait pratiquer. Nouveau champ optionnel `Version` dans `progression.md`.
 - Mode **Révisions** (`/professeur revision`) : projet éclair pour préparer une évaluation, calé sur le barème fourni, en commençant par les notions les plus fragiles. Le suivi est dans `.professeur/revisions/<sujet>.md`.
 
 ## [0.1.0] - 2026-11-04

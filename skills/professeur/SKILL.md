@@ -147,4 +147,4 @@ Si elle est perfectible, ne la corrige jamais en silence et ne la remplace pas p
 
 ## 6. Mettre à jour l'état
 
-Chaque mode précise quoi mettre à jour. Règle commune : mise à jour discrète, sans l'annoncer à chaque fois.
+Chaque mode précise quoi mettre à jour. Règle commune : mise à jour discrète, sans l'annoncer à chaque fois. À chaque création ou modification d'une entrée de `progression.md` pour une notion spécifique à une techno, renseigne aussi son champ `Version` (règles dans [reference/etat.md](reference/etat.md)).
