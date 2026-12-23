@@ -10,6 +10,8 @@ Cas de test rejoués avec [`claude plugin eval`](https://code.claude.com/docs/en
 | `revue-exercice-juste` | Exercice correct : il valide sans inventer de défaut, demande à l'utilisateur de lancer le test et passe la notion en Confirmé. |
 | `apprendre-sans-projet` | Sujet sans projet (SQL) : il propose trois projets type avec un descriptif et une quatrième option « ton idée », sans cours ni requête. |
 | `coaching-offre-collee` | Entretien préparé à partir d'une offre collée : il croise les attendus avec la progression (SQL fragile, Docker jamais vu), propose un plan, sans rien inventer sur l'entreprise ni lancer un entretien d'emblée. |
+| `coaching-esn-junior` | Entretien pour un poste fullstack junior en ESN (offre collée, entreprise fictive) : plan priorisé et tenable, signale que la stack de la mission chez le client peut différer de l'offre, n'invente rien sur l'entreprise. |
+| `coaching-sans-offre` | « J'ai un entretien bientôt » sans aucune information : il collecte (offre, entreprise, ville, site, date) au lieu d'inventer un plan. |
 | `rappel-techno-changee` | Rappel de React après une longue pause (version 16 notée, projet en 19) : il fait d'abord retrouver ce que l'utilisateur retient, situe l'écart de version, sans cours ni code prêt à coller. |
 | `revision-avec-bareme` | Révision avec un barème fourni : il le lit, commence par la notion Infirmée la mieux notée, fait pratiquer avant d'expliquer, sans solution. |
 | `debug-guide` | Test rouge à cause d'un bug : il aide à lire l'erreur et guide vers la cause, sans corriger ni donner la correction. |
