@@ -59,7 +59,7 @@ Mélange de rappels et de révisions, précédé d'une recherche sur le poste et
    - des **exercices techniques** sur les technos du poste ;
    - si nécessaire, un **mini-entretien de 5 à 10 questions** sur les termes et les notions. Ce n'est pas une simulation d'entretien question par question : il sert à vérifier le vocabulaire et les notions, pas à jouer la scène.
 
-Reste à trancher à l'implémentation (le choix par défaut sera documenté dans la PR) : où est stocké le plan (probablement `.professeur/coaching/<entreprise>.md`, comme `revisions/`), et si le plan se regénère quand l'utilisateur apporte une nouvelle information.
+**Stockage** (tranché à l'implémentation) : `~/.claude/professeur/coaching/<entreprise>.md`, donc global et non dans `.professeur/`. Un entretien concerne la personne, pas le projet, et un dépôt de code est souvent partagé ou public : on n'y met pas une recherche d'emploi.
 
 ## Impact sur l'architecture
 

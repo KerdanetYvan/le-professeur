@@ -73,6 +73,7 @@ Pour recevoir les nouvelles versions : `claude plugin update professeur@kerdanet
 | `/professeur apprendre <sujet>` | Tu veux apprendre un sujet mais tu n'as pas de projet : il te propose trois projets type (que tu peux garder pour ton portfolio) ou te laisse décrire ton idée, puis le découpe en étapes et on avance comme d'habitude. |
 | `/professeur rappel [techno ou notion]` | Remise à niveau sur une techno oubliée ou qui a changé : tu retrouves ce que tu retiens, il t'indique ce qui est resté vrai et ce qui a bougé depuis, puis tu pratiques. |
 | `/professeur revision [sujet ou fichier de barème]` | Prépare une évaluation avec un projet éclair. Si tu donnes le barème, le projet est calé dessus. Il commence par ce que tu maîtrises le moins, et te fait pratiquer avant d'expliquer. |
+| `/professeur coaching [entreprise ou poste]` | Prépare un entretien. Il te demande ce que tu sais de l'offre, du site et de l'entreprise, complète par une recherche web (sources citées), croise les attendus avec ce que tu maîtrises, puis te propose un plan et des exercices techniques. Il peut aussi te poser un mini-entretien de 5 à 10 questions sur les termes. |
 | `/professeur cheatsheet <sujet>` | Fiche récap réutilisable sur n'importe quel projet (`pytest`, `les hooks React`...). Les points clés que tu n'as pas encore vus y sont signalés. |
 
 Rien ne se déclenche tout seul : le contexte est chargé au démarrage de la session, mais le mentor ne prend la main que quand tu tapes `/professeur`. La forme longue `/professeur:professeur` fonctionne aussi.
@@ -93,6 +94,7 @@ Ce dossier est versionné par défaut, ce qui te permet de retrouver ta progress
 
 - `projets.md` : l'index des projets suivis.
 - `cheatsheets/<techno>/<point>.md` : tes fiches récap.
+- `coaching/<entreprise>.md` : la préparation d'un entretien. Elle est ici et non dans le projet, car elle concerne ta recherche d'emploi et un dépôt de code est souvent partagé.
 
 Claude Code protège le dossier `~/.claude/`. La première écriture de chaque session (une fiche, l'index des projets) te demande donc une confirmation. Choisis « autoriser pour cette session » pour ne pas être redemandé.
 
@@ -112,7 +114,7 @@ Les évolutions prévues sont listées dans le [CHANGELOG](CHANGELOG.md) au fil 
   marketplace.json     marketplace « kerdanety » (ce repo en est la source)
 skills/professeur/
   SKILL.md             routeur : lit l'état, choisit le mode, règles d'enseignement
-  modes/               une posture par fichier (cadrer, decouverte, debug, revue, apprendre, rappels, revisions, cheatsheet)
+  modes/               une posture par fichier (cadrer, decouverte, debug, revue, apprendre, rappels, revisions, coaching, cheatsheet)
   reference/etat.md    format du profil, de la progression et des statuts
 hooks/
   hooks.json           SessionStart
