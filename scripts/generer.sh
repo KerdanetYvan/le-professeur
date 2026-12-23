@@ -7,9 +7,10 @@
 #
 # Adaptateurs :
 #   adaptateurs/claude-code/  ->  skills/professeur/
+#   adaptateurs/agents-md/    ->  agents-md/
 #
-# Un adaptateur fournit : valeurs.env (valeur de chaque marqueur {{NOM}} du noyau)
-# et, pour Claude Code, SKILL.frontmatter (en-tête du routeur).
+# Un adaptateur fournit valeurs.env (valeur de chaque marqueur {{NOM}} du noyau) et ses fichiers propres
+# (en-tête du skill pour Claude Code, fragment AGENTS.md pour les autres IA).
 # Ne modifie jamais un fichier généré à la main : modifie le noyau, puis régénère.
 
 set -euo pipefail
@@ -59,22 +60,42 @@ sortie_fichier() {
   fi
 }
 
-generer_claude_code() {
-  local adapt="$racine/adaptateurs/claude-code" dest="$racine/skills/professeur"
-  local ok=0 f rel
-
-  # Routeur : en-tête propre à Claude Code, puis le routeur du noyau.
-  { tr -d '\r' < "$adapt/SKILL.frontmatter"; tr -d '\r' < "$racine/noyau/routeur.md"; } \
-    | substituer "$adapt/valeurs.env" | sortie_fichier "$dest/SKILL.md" || ok=1
-
-  # Modes et références : copie du noyau avec les marqueurs remplacés.
+# Copie le noyau (modes et références) vers $2 en remplaçant les marqueurs par les valeurs de $1.
+copier_noyau() {
+  local adapt="$1" dest="$2" ok=0 f rel
   while IFS= read -r f; do
     rel="${f#"$racine"/noyau/}"
     tr -d '\r' < "$f" | substituer "$adapt/valeurs.env" | sortie_fichier "$dest/$rel" || ok=1
   done < <(find "$racine/noyau/modes" "$racine/noyau/reference" -name '*.md' | sort)
-
   return "$ok"
 }
 
-generer_claude_code
-if [ "$verifier" -eq 1 ]; then echo "Fichiers générés à jour."; else echo "Fichiers générés."; fi
+# Claude Code : skills/professeur/. Le routeur devient SKILL.md, précédé de l'en-tête du skill.
+generer_claude_code() {
+  local adapt="$racine/adaptateurs/claude-code" dest="$racine/skills/professeur" ok=0
+  { tr -d '\r' < "$adapt/SKILL.frontmatter"; tr -d '\r' < "$racine/noyau/routeur.md"; } \
+    | substituer "$adapt/valeurs.env" | sortie_fichier "$dest/SKILL.md" || ok=1
+  copier_noyau "$adapt" "$dest" || ok=1
+  return "$ok"
+}
+
+# IA qui lisent AGENTS.md : agents-md/. Un court AGENTS.md à fusionner dans celui du projet,
+# et les instructions complètes dans professeur-mentor/ (à copier dans .professeur-mentor/).
+generer_agents_md() {
+  local adapt="$racine/adaptateurs/agents-md" dest="$racine/agents-md" ok=0
+  tr -d '\r' < "$adapt/AGENTS.md" | substituer "$adapt/valeurs.env" | sortie_fichier "$dest/AGENTS.md" || ok=1
+  tr -d '\r' < "$racine/noyau/routeur.md" | substituer "$adapt/valeurs.env" \
+    | sortie_fichier "$dest/professeur-mentor/routeur.md" || ok=1
+  copier_noyau "$adapt" "$dest/professeur-mentor" || ok=1
+  return "$ok"
+}
+
+ok=0
+generer_claude_code || ok=1
+generer_agents_md || ok=1
+if [ "$verifier" -eq 1 ]; then
+  [ "$ok" -eq 0 ] && echo "Fichiers générés à jour."
+else
+  echo "Fichiers générés."
+fi
+exit "$ok"

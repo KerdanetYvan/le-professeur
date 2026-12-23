@@ -48,3 +48,6 @@ jobs:
 
       - name: Tests du noyau
         run: bash tests/noyau.test.sh
+
+      - name: Tests de l'adaptateur AGENTS.md
+        run: bash tests/agents-md.test.sh

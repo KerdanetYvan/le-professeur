@@ -8,6 +8,11 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et le p
 
 ## [Non publié]
 
+### Ajouté (autres IA)
+
+- Adaptateur **AGENTS.md** (expérimental) pour les IA qui lisent ce fichier : court bloc d'activation (mot-clé `professeur`), instructions complètes dans `.professeur-mentor/`, script d'installation `scripts/installer-agents-md.sh`. Pas encore essayé avec une autre IA.
+- `scripts/preparer-eval.sh` : prépare un cas d'éval à rejouer à la main avec une autre IA.
+
 ### Modifié
 
 - Structure interne : la pédagogie vit dans `noyau/`, indépendante de Claude Code ; `skills/professeur/` est généré par `scripts/generer.sh` à partir du noyau et de `adaptateurs/claude-code/`. Aucun changement de comportement. Prépare l'ouverture à d'autres IA.
