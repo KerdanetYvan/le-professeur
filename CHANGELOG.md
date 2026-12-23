@@ -8,6 +8,10 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et le p
 
 ## [Non publié]
 
+### Modifié
+
+- Structure interne : la pédagogie vit dans `noyau/`, indépendante de Claude Code ; `skills/professeur/` est généré par `scripts/generer.sh` à partir du noyau et de `adaptateurs/claude-code/`. Aucun changement de comportement. Prépare l'ouverture à d'autres IA.
+
 ### Ajouté
 
 - Mode **Coaching** (`/professeur coaching`) : prépare un entretien d'après l'offre, le site et l'entreprise (recherche web en complément, sources citées), croise les attendus avec la progression, propose un plan puis des exercices techniques et, si utile, un mini-entretien de 5 à 10 questions sur les termes. Le suivi est dans `~/.claude/professeur/coaching/<entreprise>.md`.
