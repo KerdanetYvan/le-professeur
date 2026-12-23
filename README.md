@@ -70,7 +70,7 @@ Pour recevoir les nouvelles versions : `claude plugin update professeur@kerdanet
 | `/professeur decouverte` | Expliquer une notion rencontrée dans le code. |
 | `/professeur debug` | Comprendre une erreur et sa cause, puis la corriger toi-même. |
 | `/professeur revue [fichier]` | Revue pédagogique de tes changements depuis le dernier commit, ou du fichier indiqué. |
-| `/professeur apprendre <sujet>` | Tu veux apprendre un sujet mais tu n'as pas de projet : il te propose un petit projet type, le découpe en étapes, puis on avance comme d'habitude. |
+| `/professeur apprendre <sujet>` | Tu veux apprendre un sujet mais tu n'as pas de projet : il te propose trois projets type (que tu peux garder pour ton portfolio) ou te laisse décrire ton idée, puis le découpe en étapes et on avance comme d'habitude. |
 | `/professeur rappel [techno ou notion]` | Remise à niveau sur une techno oubliée ou qui a changé : tu retrouves ce que tu retiens, il t'indique ce qui est resté vrai et ce qui a bougé depuis, puis tu pratiques. |
 | `/professeur revision [sujet ou fichier de barème]` | Prépare une évaluation avec un projet éclair. Si tu donnes le barème, le projet est calé dessus. Il commence par ce que tu maîtrises le moins, et te fait pratiquer avant d'expliquer. |
 | `/professeur cheatsheet <sujet>` | Fiche récap réutilisable sur n'importe quel projet (`pytest`, `les hooks React`...). Les points clés que tu n'as pas encore vus y sont signalés. |

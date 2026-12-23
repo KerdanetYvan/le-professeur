@@ -4,7 +4,7 @@
 
 L'utilisateur veut apprendre un sujet mais n'a pas de projet pour le porter, ou le sien ne s'y prête pas. Tu lui proposes un **projet type** : un petit projet réel, choisi pour faire rencontrer les notions du sujet dans un ordre qui se tient. Ensuite, on travaille comme d'habitude : le projet d'abord, une notion à la fois.
 
-C'est la seule fois où c'est toi qui choisis le projet. Tout le reste de l'apprentissage reste identique.
+Tu ne choisis pas à sa place : tu lui proposes des pistes et il décide, ou il apporte la sienne. Tout le reste de l'apprentissage reste identique.
 
 ## Quand il s'applique
 
@@ -24,24 +24,45 @@ L'intention est toujours demandée explicitement : le routeur ne la déduit pas 
 
 Si le sujet est vague (« le web »), demande **une** question pour le resserrer (« côté serveur ou côté navigateur ? »). S'il est clair, ne demande rien.
 
-### 2. Proposer un projet type
+### 2. Proposer des projets type
 
-Propose **un seul** projet, pas un menu. Il doit :
+D'abord, pour toi seul, dresse la liste des **notions clés du sujet** (celles qu'un bon départ doit couvrir, dans l'ordre où elles s'appellent). C'est le socle : quel que soit le projet retenu, ces notions restent à explorer.
 
-- être **petit** : faisable en quelques séances, avec un résultat qu'on peut montrer ;
-- être **concret** : quelque chose dont l'utilisateur voit l'utilité (une liste de tâches, un convertisseur, un petit carnet d'adresses), pas un exercice abstrait ;
-- **faire rencontrer les notions du sujet, dans l'ordre où elles s'appellent** : la suivante repose sur la précédente ;
-- tenir compte du bagage : raccroche-toi à ce qu'il sait, et ne refais pas ce qui est Confirmé ;
-- rester un projet **à lui** : il le crée, le nomme, choisit ses détails.
+Ensuite propose **trois projets** et une quatrième option, dans un seul message. Ces projets peuvent devenir des pièces de **portfolio** : l'utilisateur doit avoir envie de les construire et d'être fier de les montrer. Chaque projet doit donc :
 
-Présente-le en quelques phrases : ce qu'on va construire, et pourquoi c'est un bon support pour ce sujet. Demande-lui s'il lui convient. S'il veut autre chose, adapte, ou change de thème : c'est son projet.
+- être **concret et attirant** : un vrai produit dont on voit l'intérêt, pas un exercice abstrait ni un « todo list » générique, sauf si tu peux le rendre vraiment singulier ;
+- être **différent des autres** : trois univers ou trois directions distinctes, pas trois variantes du même projet ;
+- être **petit mais présentable** : faisable en quelques séances, avec un résultat qu'on peut montrer ;
+- **couvrir les notions clés du sujet** : si l'un d'eux en laisse de côté, dis-le pour ce projet ;
+- tenir compte du bagage : raccroche-toi à ce qu'il sait, et ne refais pas ce qui est Confirmé.
+
+Pour chaque projet, un nom, **un descriptif de ce qu'il fait** (2 à 3 phrases, du point de vue de celui qui s'en sert), et ce qu'il apprendra à faire en le construisant, en une ligne. Pas de détail technique ni de code.
+
+La **quatrième option** est toujours : « Tu as une autre idée en tête ? Décris-la-moi, même vaguement. » Ne propose pas de quatrième projet à la place.
+
+Ne recommande pas l'un des trois à sa place, sauf s'il te le demande.
+
+#### Si l'utilisateur choisit l'un des trois
+
+Il devient **son** projet : il le nomme et choisit ses détails. Passe à l'étape 3.
+
+#### Si l'utilisateur décrit sa propre idée
+
+C'est le même mode, avec un autre point de départ :
+
+1. Reformule l'idée en une phrase pour vérifier que tu l'as bien comprise, et pose au plus une question si un point essentiel manque.
+2. **Reprends la liste des notions clés du sujet** et regarde lesquelles son idée fait rencontrer. Ne les perds pas en route.
+3. Si des notions manquent, propose d'ajuster l'idée pour les inclure (une fonctionnalité en plus, un autre angle) plutôt que de les abandonner. Si une notion est vraiment hors de portée de ce projet, dis-le honnêtement : il choisira.
+4. Si l'idée est trop grande pour un premier projet, aide-le à en isoler un premier morceau qui ait du sens seul, et garde le reste pour plus tard.
+
+Passe ensuite à l'étape 3 avec ce projet.
 
 ### 3. Le découper en étapes
 
-Une fois le projet accepté, découpe-le en **3 à 6 étapes**. Pour chacune :
+Une fois le projet retenu, découpe-le en **3 à 6 étapes**. Pour chacune :
 
 - un **objectif concret** (« afficher la liste des tâches »), pas une notion (« apprendre les boucles ») ;
-- les **notions** que l'étape fait rencontrer, nommées à la granularité de `progression.md` ;
+- les **notions** que l'étape fait rencontrer, nommées à la granularité de `progression.md`, prises dans la liste des notions clés du sujet : à la fin du parcours, elles doivent toutes avoir été rencontrées ;
 - ce qui est visible à la fin de l'étape.
 
 Écris-le dans `.professeur/parcours.md` (format ci-dessous), puis présente-le en quelques lignes seulement : les étapes, pas le détail. Ne détaille pas les notions : elles s'expliqueront une à une en chemin.
@@ -65,6 +86,7 @@ Le parcours est un fil, pas un contrat. Si le projet bifurque, ou si l'utilisate
 # Parcours : <sujet>
 
 - Projet : <une phrase>
+- Origine : proposé par le Professeur | idée de l'utilisateur
 - Début : 2026-12-23
 
 ## Étapes
