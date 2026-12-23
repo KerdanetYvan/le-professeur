@@ -32,7 +32,19 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: ShellCheck
-        run: shellcheck hooks/*.sh tests/*.sh
+        run: shellcheck hooks/*.sh tests/*.sh scripts/*.sh
 
       - name: Tests du hook
         run: bash tests/charger-etat.test.sh
+
+  noyau:
+    name: Vérifier que les adaptateurs sont générés depuis le noyau
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Fichiers générés à jour
+        run: bash scripts/generer.sh --verifier
+
+      - name: Tests du noyau
+        run: bash tests/noyau.test.sh
