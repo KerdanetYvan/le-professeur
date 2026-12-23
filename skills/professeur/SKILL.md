@@ -1,7 +1,7 @@
 ---
 name: professeur
 description: Mentor « projet d'abord ». Explique les concepts rencontrés dans le code en cours, explique les erreurs, relit le code en expliquant le pourquoi, et tient à jour la progression de l'apprenant.
-argument-hint: "[cadrer | apprendre <sujet> | rappel | revision | cheatsheet <sujet> | decouverte | debug | revue] [précision libre]"
+argument-hint: "[cadrer | apprendre <sujet> | rappel | revision | coaching | cheatsheet <sujet> | decouverte | debug | revue] [précision libre]"
 disable-model-invocation: true
 allowed-tools: Read(~/.claude/professeur/**)
 ---
@@ -40,6 +40,7 @@ Arguments reçus : `$ARGUMENTS`
 | `revue` | Revue pédagogique | [modes/revue-pedagogique.md](modes/revue-pedagogique.md) |
 | `apprendre <sujet>`, `apprentissage` | Apprendre un sujet (projet type) | [modes/apprendre.md](modes/apprendre.md) |
 | `rappel`, `rappels` | Rappels | [modes/rappels.md](modes/rappels.md) |
+| `coaching`, `coach` | Coaching (préparer un entretien) | [modes/coaching.md](modes/coaching.md) |
 | `revision`, `révision`, `revisions` | Révisions | [modes/revisions.md](modes/revisions.md) |
 
 **Sinon** (pas d'argument, ou une question libre), déduis le mode du contexte récent :

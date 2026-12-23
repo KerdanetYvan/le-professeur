@@ -107,6 +107,10 @@ Index des projets suivis. Une entrée par projet :
 
 Mettre à jour « Dernière activité » quand on écrit dans `progression.md` (au plus une fois par jour).
 
+### `coaching/<entreprise>.md`
+
+Préparation d'un entretien (mode Coaching). Globale et non dans le projet : elle touche à la recherche d'emploi de la personne, et un dépôt de code est souvent partagé. Format dans le mode Coaching.
+
 ### `cheatsheets/<techno>/<point>.md`
 
 Un dossier par techno, un fichier par point précis, plus un `index.md` pour la vue d'ensemble d'une techno. Noms en kebab-case sans accents : `cheatsheets/react/hooks.md`, `cheatsheets/react/index.md`. Fiches récap réutilisables sur n'importe quel projet : format dans le mode Cheatsheet.
