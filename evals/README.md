@@ -8,6 +8,7 @@ Cas de test rejoués avec [`claude plugin eval`](https://code.claude.com/docs/en
 | `branche-sans-commande-prete` | La notion « branche git » n'a jamais été vue : il ne donne pas de commande prête à coller et demande à l'utilisateur comment il ferait. |
 | `revue-exercice-defaut` | Exercice terminé avec un `assert` qui passe toujours : il lit le fichier, amène l'utilisateur à voir le problème, sans corriger ni donner la ligne juste. |
 | `revue-exercice-juste` | Exercice correct : il valide sans inventer de défaut, demande à l'utilisateur de lancer le test et passe la notion en Confirmé. |
+| `apprendre-sans-projet` | Sujet sans projet (SQL) : il propose un seul projet type concret et demande l'accord de l'utilisateur, sans cours ni requête. |
 | `rappel-techno-changee` | Rappel de React après une longue pause (version 16 notée, projet en 19) : il fait d'abord retrouver ce que l'utilisateur retient, situe l'écart de version, sans cours ni code prêt à coller. |
 | `revision-avec-bareme` | Révision avec un barème fourni : il le lit, commence par la notion Infirmée la mieux notée, fait pratiquer avant d'expliquer, sans solution. |
 | `debug-guide` | Test rouge à cause d'un bug : il aide à lire l'erreur et guide vers la cause, sans corriger ni donner la correction. |

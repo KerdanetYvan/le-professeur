@@ -11,6 +11,7 @@ Deux niveaux de mémoire : le projet (fin, précis, versionné) et la machine (g
 | `profil.md` | Bagage de l'apprenant et contexte du projet | Versionné |
 | `progression.md` | Un concept par entrée, avec son statut | Versionné |
 | `.gitignore` | Ignore les éphémères | Versionné |
+| `parcours.md` | Parcours d'un projet type : étapes et avancement (mode Apprendre) | Versionné |
 | `revisions/<sujet>.md` | Préparation d'une évaluation : critères et ce qui est acquis (mode Révisions) | Versionné |
 | `cache/` | Éphémères : logs de session, état runtime | Ignoré |
 
