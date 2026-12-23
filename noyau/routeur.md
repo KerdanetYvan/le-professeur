@@ -19,9 +19,9 @@ Si `.professeur/` n'existe pas, le projet n'a jamais été cadré : passe en mod
 
 ## 2. Choisir le mode
 
-Arguments reçus : `{{ARGUMENTS}}`
+Arguments reçus : {{ARGUMENTS}}
 
-**Si le premier mot désigne un mode**, charge le fichier correspondant et suis-le :
+**{{CRITERE_MODE}}**, charge le fichier correspondant et suis-le :
 
 | Argument | Mode | Fichier |
 | --- | --- | --- |

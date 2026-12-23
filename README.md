@@ -78,6 +78,21 @@ Pour recevoir les nouvelles versions : `claude plugin update professeur@kerdanet
 
 Rien ne se déclenche tout seul : le contexte est chargé au démarrage de la session, mais le mentor ne prend la main que quand tu tapes `/professeur`. La forme longue `/professeur:professeur` fonctionne aussi.
 
+## Utilisation avec une autre IA
+
+Le Professeur est d'abord un plugin Claude Code, mais sa pédagogie est écrite à part (`noyau/`) et un adaptateur existe pour les IA qui lisent un fichier `AGENTS.md`. **Il n'a pas encore été essayé avec une autre IA** : c'est expérimental.
+
+```bash
+git clone https://github.com/KerdanetYvan/le-professeur
+bash le-professeur/scripts/installer-agents-md.sh /chemin/vers/ton/projet
+```
+
+Le script ajoute un court bloc à l'`AGENTS.md` de ton projet (sans toucher au reste) et copie les instructions dans `.professeur-mentor/`. Ensuite, commence ton message par le mot `professeur` : `professeur révision bareme.md`, `professeur apprendre SQL`, `professeur rappel React`. Sans ce mot, l'IA travaille normalement.
+
+D'après leur documentation officielle, lisent `AGENTS.md` : Codex, GitHub Copilot, Windsurf et opencode. Gemini CLI demande un réglage (`context.fileName`). Cursor et Aider n'ont pas pu être vérifiés. Le détail et les sources sont dans [docs/multi-ia.md](docs/multi-ia.md).
+
+Différences avec Claude Code : pas de commande `/professeur` (le mode se choisit en langage naturel), pas de chargement automatique de ta progression au démarrage (elle est lue quand tu appelles le Professeur), et pas de réglage « Versionner la progression ».
+
 ## Tes données
 
 Tout reste sur ta machine, en Markdown lisible et modifiable à la main. Le plugin n'envoie rien ailleurs que dans ta conversation avec Claude.
@@ -118,8 +133,10 @@ noyau/                 la pédagogie, indépendante de l'outil : c'est ici qu'on
   reference/etat.md    format du profil, de la progression et des statuts
 adaptateurs/
   claude-code/         ce qui est propre à Claude Code : en-tête du skill, valeurs des marqueurs {{...}}
-scripts/generer.sh     génère skills/professeur/ depuis le noyau
+  agents-md/           idem pour les IA qui lisent AGENTS.md
+scripts/                generer.sh (noyau vers adaptateurs), installer-agents-md.sh, preparer-eval.sh
 skills/professeur/     GÉNÉRÉ, ne pas modifier à la main (c'est ce que Claude Code charge)
+agents-md/             GÉNÉRÉ : bloc AGENTS.md et instructions pour les autres IA
 hooks/
   hooks.json           SessionStart
   charger-etat.sh      injecte le profil et un résumé de la progression
@@ -142,6 +159,7 @@ claude plugin validate --strict .
 bash tests/charger-etat.test.sh
 bash scripts/generer.sh --verifier
 bash tests/noyau.test.sh
+bash tests/agents-md.test.sh
 ```
 
 Le comportement pédagogique se vérifie avec les évals, à lancer à la main avant une release (voir [evals/README.md](evals/README.md)) :
