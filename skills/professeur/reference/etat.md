@@ -11,6 +11,7 @@ Deux niveaux de mémoire : le projet (fin, précis, versionné) et la machine (g
 | `profil.md` | Bagage de l'apprenant et contexte du projet | Versionné |
 | `progression.md` | Un concept par entrée, avec son statut | Versionné |
 | `.gitignore` | Ignore les éphémères | Versionné |
+| `parcours.md` | Parcours d'un projet type : étapes et avancement (mode Apprendre) | Versionné |
 | `revisions/<sujet>.md` | Préparation d'une évaluation : critères et ce qui est acquis (mode Révisions) | Versionné |
 | `cache/` | Éphémères : logs de session, état runtime | Ignoré |
 
@@ -42,6 +43,7 @@ Le bagage est un résumé en langage naturel. Le détail concept par concept vit
 - Domaine : spécifique
 - Statut : Confirmé
 - Mis à jour : 2026-11-03
+- Version : 3.4
 - Indice : a expliqué pourquoi `ref()` est nécessaire dans `useCart.ts`
 ```
 
@@ -49,6 +51,7 @@ Le bagage est un résumé en langage naturel. Le détail concept par concept vit
 - **Domaine** : `général` (transférable : HTTP, structures de données, async...) ou `spécifique` (propre à la techno visée).
 - **Statut** : voir ci-dessous.
 - **Mis à jour** : date ISO du dernier changement de statut ou d'indice.
+- **Version** (optionnel) : version de la techno au moment du dernier changement de statut (`3.4`, `19`). À noter quand la techno est versionnée et que le projet l'indique ; sert au mode Rappels pour repérer ce qui a changé depuis. Omis pour une notion générale.
 - **Indice** : une ligne, le fait observé qui justifie le statut. Concret, avec le fichier si possible.
 
 Une seule entrée par concept : on la met à jour, on ne la duplique pas. Granularité : ce qu'on expliquerait en une fois (« les props », pas « Vue » ni « la prop `key` du composant X »).
