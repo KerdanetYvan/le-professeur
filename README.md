@@ -112,16 +112,22 @@ Les évolutions prévues sont listées dans le [CHANGELOG](CHANGELOG.md) au fil 
 .claude-plugin/
   plugin.json          manifeste du plugin
   marketplace.json     marketplace « kerdanety » (ce repo en est la source)
-skills/professeur/
-  SKILL.md             routeur : lit l'état, choisit le mode, règles d'enseignement
+noyau/                 la pédagogie, indépendante de l'outil : c'est ici qu'on modifie
+  routeur.md           lit l'état, choisit le mode, règles d'enseignement
   modes/               une posture par fichier (cadrer, decouverte, debug, revue, apprendre, rappels, revisions, coaching, cheatsheet)
   reference/etat.md    format du profil, de la progression et des statuts
+adaptateurs/
+  claude-code/         ce qui est propre à Claude Code : en-tête du skill, valeurs des marqueurs {{...}}
+scripts/generer.sh     génère skills/professeur/ depuis le noyau
+skills/professeur/     GÉNÉRÉ, ne pas modifier à la main (c'est ce que Claude Code charge)
 hooks/
   hooks.json           SessionStart
   charger-etat.sh      injecte le profil et un résumé de la progression
-tests/                 tests du hook
+tests/                 tests du hook et du noyau
 evals/                 suite d'évals claude plugin eval
 ```
+
+**Modifier le comportement du Professeur** : édite les fichiers de `noyau/`, puis lance `bash scripts/generer.sh`. Le résultat dans `skills/professeur/` est versionné (c'est lui que Claude Code installe), et la CI échoue s'il n'est pas à jour. Le noyau ne doit rien contenir de propre à un outil : un nom de commande, un chemin ou une variable passe par un marqueur `{{NOM}}`, dont `adaptateurs/<outil>/valeurs.env` donne la valeur.
 
 Pour tester tes modifications sans installer le plugin :
 
@@ -134,6 +140,8 @@ Pour vérifier le plugin, comme le fait la CI :
 ```bash
 claude plugin validate --strict .
 bash tests/charger-etat.test.sh
+bash scripts/generer.sh --verifier
+bash tests/noyau.test.sh
 ```
 
 Le comportement pédagogique se vérifie avec les évals, à lancer à la main avant une release (voir [evals/README.md](evals/README.md)) :

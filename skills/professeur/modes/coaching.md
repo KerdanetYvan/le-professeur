@@ -35,7 +35,7 @@ Demande ces informations en **un seul message**, courtes, dans le désordre. L'u
 
 Si tu as un outil pour lire le web, utilise-le pour compléter ce que l'utilisateur t'a donné : activité de l'entreprise, produits, technos mentionnées sur son site ou ses publications, particularités du site de la ville visée. Commence par le site fourni.
 
-- La permission d'accéder au web se demande normalement par Claude Code. Si elle est refusée, ou si tu n'as pas d'outil web, dis-le et continue avec ce que tu as : ça suffit.
+- La permission d'accéder au web se demande normalement par l'outil que tu utilises. Si elle est refusée, ou si tu n'as pas d'outil web, dis-le et continue avec ce que tu as : ça suffit.
 - **Cite tes sources** (l'adresse) pour chaque information venue du web.
 - **Distingue toujours** ce qui vient de l'offre (donné par l'utilisateur), ce qui vient du web (avec la source) et ce que tu déduis (« probablement, mais à vérifier »). Ne présente jamais une déduction comme un fait.
 - Si une source est inaccessible (réseau social qui bloque, page vide), dis-le en une phrase et passe à la suite. Ne devine pas son contenu.

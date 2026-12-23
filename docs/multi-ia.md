@@ -35,6 +35,8 @@ Elles se tranchent dans l'implémentation, le choix par défaut étant document�
 - **Tester hors de `claude plugin eval`.** Les graders sont déjà des fichiers Markdown : voir s'ils se réutilisent tels quels.
 - **Les commandes.** `/professeur <mode>` est propre à Claude Code. Ailleurs, le mode se choisit en langage naturel (« révision de mon TP ») : il faut le décrire dans le noyau.
 
-## Prochaine étape
+## Avancement
 
-Implémenter dans cet ordre : (1) séparer le noyau de ce qui est propre à Claude Code, sans changer le comportement (les évals existantes font foi) ; (2) générer le premier adaptateur ; (3) documenter les outils compatibles, après vérification.
+1. **Noyau séparé : fait.** `noyau/` contient la pédagogie, `adaptateurs/claude-code/` ce qui est propre à Claude Code (en-tête du skill, valeurs des marqueurs `{{...}}`), `scripts/generer.sh` produit `skills/professeur/`. Le résultat est identique octet pour octet à l'état d'avant, sauf une phrase du mode Coaching rendue neutre. La CI vérifie que le généré est à jour, et un test garantit que le noyau ne mentionne rien de propre à Claude Code.
+2. **Premier adaptateur pour une IA qui lit `AGENTS.md` : à faire.** Il faudra décider de la forme du fichier généré (un seul `AGENTS.md` qui regroupe le routeur et les modes, ou un fichier court qui renvoie vers les fichiers du noyau), et du texte qui remplace le hook (lire `.professeur/` au démarrage).
+3. **Documenter les outils compatibles : à faire**, après vérification dans leur documentation.
