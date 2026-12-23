@@ -8,6 +8,10 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et le p
 
 ## [Non publié]
 
+### Ajouté
+
+- Mode **Révisions** (`/professeur revision`) : projet éclair pour préparer une évaluation, calé sur le barème fourni, en commençant par les notions les plus fragiles. Le suivi est dans `.professeur/revisions/<sujet>.md`.
+
 ## [0.1.0] - 2026-11-04
 
 Première version publique.
