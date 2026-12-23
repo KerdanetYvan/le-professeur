@@ -50,7 +50,7 @@ Le bagage est un résumé en langage naturel. Le détail concept par concept vit
 - **Domaine** : `général` (transférable : HTTP, structures de données, async...) ou `spécifique` (propre à la techno visée).
 - **Statut** : voir ci-dessous.
 - **Mis à jour** : date ISO du dernier changement de statut ou d'indice.
-- **Version** (optionnel) : version de la techno au moment du dernier changement de statut (`3.4`, `19`). À noter quand la techno est versionnée et que le projet l'indique ; sert au mode Rappels pour repérer ce qui a changé depuis. Omis pour une notion générale.
+- **Version** (optionnel) : version de la techno au moment où l'entrée a été écrite pour la dernière fois (`3.4`, `19`). Elle se renseigne dans **tous** les modes (voir « Règles de mise à jour »), pas seulement en Rappels : c'est elle qui permettra plus tard de savoir ce qui a changé depuis. Omise pour une notion `général`.
 - **Indice** : une ligne, le fait observé qui justifie le statut. Concret, avec le fichier si possible.
 
 Une seule entrée par concept : on la met à jour, on ne la duplique pas. Granularité : ce qu'on expliquerait en une fois (« les props », pas « Vue » ni « la prop `key` du composant X »).
@@ -82,6 +82,7 @@ Transitions possibles : n'importe quel statut peut passer à Confirmé. Un conce
 
 ## Règles de mise à jour (tous les modes)
 
+- **Version à chaque écriture** : chaque fois que tu crées ou modifies une entrée d'une notion `spécifique`, renseigne `Version` avec la version de la techno que le projet utilise. Cherche-la dans les fichiers de dépendances (`package.json`, `requirements.txt`, `composer.json`, `pyproject.toml`...) ou dans la sortie d'une commande de version que l'utilisateur a lancée. Si elle est introuvable ou que la techno n'est pas versionnée, omets le champ : n'invente jamais une version. Une entrée sans `Version` est valide.
 - **Silencieuse** : on écrit dans le fichier sans l'annoncer. Pas de « j'ai noté que tu maîtrises X ».
 - **Passive** : on observe les échanges normaux. Pas de question posée dans le seul but de vérifier un statut.
 - **Sans drame** : un passage à Infirmé ne se commente pas. On ré-explique simplement, au niveau qui convient.
