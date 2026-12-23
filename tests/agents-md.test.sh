@@ -58,6 +58,7 @@ verif "refuse un dossier inexistant" '[ "$code" -ne 0 ]'
 
 echo "Préparation des évals"
 for cas in "$racine"/evals/*/; do
+  [ -f "$cas/prompt.md" ] || continue   # evals/results/ n'est pas un cas
   nom="$(basename "$cas")"
   sortie="$(bash "$prep" "$nom" "$tmp/eval-$nom" 2>&1)"; code=$?
   verif "$nom : le cas est préparé" '[ "$code" -eq 0 ] && [ -f "$tmp/eval-$nom/AGENTS.md" ]'
