@@ -38,4 +38,8 @@ La suite se lance à la main avant une release. La CI ne lance que la validation
 
 ## Windows
 
+**Donne le chemin du plugin avec des barres obliques** : `claude plugin eval C:/chemin/vers/le-professeur ...`. Avec `.` ou un chemin à antislashs, le scaffold échoue (`exit 127`, `C:UsersyvankDocuments...: No such file or directory`) parce que les antislashs sont perdus quand le chemin est passé à `bash`. Constaté sur Claude Code 2.1.x sous Windows 11. Ajoute `--no-publish` pour ne pas envoyer le rapport sur claude.ai.
+
+Chaque exécution laisse parfois un dossier `claude-eval-*` dans le dossier temporaire (toujours avec `--keep-temp`). Ne lance pas `git` dedans : supprime-le quand tu as fini.
+
 Les cas n'accordent pas `Bash` au Professeur : sous Windows natif, `claude plugin eval` refuse de lancer des commandes shell faute de sandbox. Les scripts `scaffold.sh` ont besoin de `bash`, fourni par Git for Windows.
